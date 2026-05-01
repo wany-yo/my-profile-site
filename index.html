@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="프론트엔드 개발자 포트폴리오. 웹 개발 프로젝트와 기술 스택을 소개합니다." />
+  <title>나의 프로필 — 프론트엔드 개발자</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Config (must come before CDN script) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface:      '#F5F3F0',
+            panel:        '#FAF8F5',
+            border:       '#E8E4DF',
+            accent:       '#C8B6FF',
+            'accent-dim': '#B8A5FF',
+            muted:        '#999999',
+            body:         '#4A4A4A',
+            heading:      '#2C2C2C',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Styles -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id] {
+      scroll-margin-top: 80px;
+    }
+
+    /* Hero Grid Background */
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(200,182,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,182,255,0.08) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    /* Scroll Reveal */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(2rem);
+      transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-reveal].revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [data-reveal-delay="1"] { transition-delay: 0.1s; }
+    [data-reveal-delay="2"] { transition-delay: 0.2s; }
+    [data-reveal-delay="3"] { transition-delay: 0.3s; }
+    [data-reveal-delay="4"] { transition-delay: 0.4s; }
+
+    /* Active Navigation Link */
+    .nav-active {
+      color: #6366F1;
+      border-bottom: 2px solid #6366F1;
+    }
+
+    /* Pulse Dot Animation */
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .pulse-dot {
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    /* Scroll Chevron Bounce */
+    @keyframes bounce-y {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    .bounce-y {
+      animation: bounce-y 1.6s ease-in-out infinite;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .pulse-dot,
+      .bounce-y {
+        animation: none;
+      }
+    }
+
+    /* Hamburger Animation */
+    .hamburger span {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .hamburger[aria-expanded="true"] .line1 {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger[aria-expanded="true"] .line2 {
+      opacity: 0;
+    }
+
+    .hamburger[aria-expanded="true"] .line3 {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    /* Screen Reader Only */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    .sr-only-focusable:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-body" style="background-color: #F5F3F0;">
+  <!-- Skip to Content -->
+  <a href="#main-content" class="sr-only sr-only-focusable bg-accent text-white px-4 py-2 ml-4 mt-4 rounded-sm focus:z-50">
+    메인 콘텐츠로 이동
+  </a>
+
+  <!-- Header / Navigation -->
+  <header role="banner" class="sticky top-0 z-40 bg-surface/90 backdrop-blur-sm border-b border-border px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <!-- Logo / Home Link -->
+      <a href="#hero" class="font-mono text-accent font-bold text-2xl hover:text-accent-dim transition-colors">
+        &lt;Dev&gt;
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav role="navigation" aria-label="주 메뉴" class="hidden md:flex items-center gap-8">
+        <a href="#about" class="text-body hover:text-heading transition-colors text-sm tracking-wide">소개</a>
+        <a href="#skills" class="text-body hover:text-heading transition-colors text-sm tracking-wide">기술</a>
+        <a href="#projects" class="text-body hover:text-heading transition-colors text-sm tracking-wide">프로젝트</a>
+        <a href="#contact" class="text-body hover:text-heading transition-colors text-sm tracking-wide">연락처</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="menu-btn"
+        class="hamburger md:hidden flex flex-col gap-1.5 p-2"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="메뉴 열기"
+      >
+        <span class="line1 block w-5 h-0.5 bg-heading"></span>
+        <span class="line2 block w-5 h-0.5 bg-heading"></span>
+        <span class="line3 block w-5 h-0.5 bg-heading"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <nav
+      id="mobile-menu"
+      role="navigation"
+      aria-label="모바일 메뉴"
+      class="hidden md:hidden flex flex-col gap-4 mt-4 pt-4 border-t border-border"
+    >
+      <a href="#about" class="text-body hover:text-heading transition-colors text-sm">소개</a>
+      <a href="#skills" class="text-body hover:text-heading transition-colors text-sm">기술</a>
+      <a href="#projects" class="text-body hover:text-heading transition-colors text-sm">프로젝트</a>
+      <a href="#contact" class="text-body hover:text-heading transition-colors text-sm">연락처</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section
+      id="hero"
+      class="hero-grid relative min-h-screen flex items-center justify-start px-6 py-20"
+      aria-labelledby="hero-title"
+    >
+      <div class="max-w-6xl mx-auto w-full">
+        <!-- Availability Badge -->
+        <div class="flex items-center gap-2 mb-8" data-reveal data-reveal-delay="1">
+          <span class="pulse-dot inline-block w-2 h-2 bg-accent rounded-full"></span>
+          <span class="font-mono text-accent text-xs tracking-widest uppercase">현재 구인 중</span>
+        </div>
+
+        <!-- Main Title -->
+        <h1
+          id="hero-title"
+          class="text-7xl md:text-8xl font-black leading-none tracking-tighter text-heading mb-4"
+          data-reveal
+          data-reveal-delay="2"
+        >
+          [본인 이름]
+        </h1>
+
+        <!-- Subtitle -->
+        <h2 class="text-3xl md:text-4xl font-bold text-accent mb-6" data-reveal data-reveal-delay="3">
+          프론트엔드 개발자
+        </h2>
+
+        <!-- Intro Text -->
+        <p class="text-lg text-muted max-w-xl mb-8 leading-relaxed" data-reveal data-reveal-delay="4">
+          저는 사용자 경험을 중심으로 한 웹 애플리케이션을 만드는 것을 좋아합니다. 최신 기술과 깔끔한 코드로 직관적이고 아름다운 인터페이스를 구현하고 있습니다.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-20" data-reveal data-reveal-delay="4">
+          <a
+            href="#projects"
+            class="bg-accent hover:bg-accent-dim text-white font-medium px-8 py-3 rounded-sm transition-colors text-center"
+          >
+            프로젝트 보기
+          </a>
+          <a
+            href="#contact"
+            class="border border-border text-body hover:border-accent hover:text-accent px-8 py-3 rounded-sm transition-colors text-center"
+          >
+            연락 받기
+          </a>
+        </div>
+
+        <!-- Scroll Chevron -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 bounce-y">
+          <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24 px-6 bg-panel/80" aria-labelledby="about-title">
+      <div class="max-w-6xl mx-auto">
+        <!-- Section Label -->
+        <div class="flex items-center gap-3 mb-12" data-reveal>
+          <span class="w-8 h-px bg-accent"></span>
+          <span class="font-mono text-accent text-xs tracking-widest uppercase">01 — 소개</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+          <!-- Left Column: Bio -->
+          <div>
+            <h2 id="about-title" class="text-4xl font-bold text-heading mb-6" data-reveal data-reveal-delay="1">
+              Hello, I'm [본인 이름].
+            </h2>
+            <p class="text-lg text-muted leading-relaxed mb-6" data-reveal data-reveal-delay="2">
+              저는 [도시]에 거주하는 프론트엔드 개발자입니다. 3년 이상의 경력으로 다양한 웹 프로젝트를 경험했으며, 항상 사용자 관점에서 문제를 해결하려 합니다.
+            </p>
+            <p class="text-lg text-muted leading-relaxed" data-reveal data-reveal-delay="3">
+              코드의 품질과 디자인의 완성도를 모두 중시합니다. 새로운 기술을 배우는 것을 즐기며, 팀 협업 경험이 풍부합니다.
+            </p>
+          </div>
+
+          <!-- Right Column: Stats -->
+          <div class="flex flex-col gap-8" data-reveal data-reveal-delay="2">
+            <div>
+              <div class="font-mono text-4xl font-bold text-accent mb-2">3+</div>
+              <div class="text-muted text-sm uppercase tracking-wide">년의 경력</div>
+            </div>
+            <div>
+              <div class="font-mono text-4xl font-bold text-accent mb-2">15+</div>
+              <div class="text-muted text-sm uppercase tracking-wide">완성한 프로젝트</div>
+            </div>
+            <div>
+              <div class="font-mono text-4xl font-bold text-accent mb-2">20+</div>
+              <div class="text-muted text-sm uppercase tracking-wide">기술 스택</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-24 px-6" aria-labelledby="skills-title">
+      <div class="max-w-6xl mx-auto">
+        <!-- Section Label -->
+        <div class="flex items-center gap-3 mb-12" data-reveal>
+          <span class="w-8 h-px bg-accent"></span>
+          <span class="font-mono text-accent text-xs tracking-widest uppercase">02 — 기술</span>
+        </div>
+
+        <h2 id="skills-title" class="text-4xl font-bold text-heading mb-12" data-reveal data-reveal-delay="1">
+          기술 스택
+        </h2>
+
+        <!-- Skill Groups -->
+        <div class="space-y-8" data-reveal data-reveal-delay="2">
+          <!-- Languages -->
+          <div>
+            <p class="font-mono text-xs text-accent uppercase tracking-widest mb-4">언어</p>
+            <div class="flex flex-wrap gap-3">
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">HTML5</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">CSS3</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">JavaScript</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">TypeScript</span>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div>
+            <p class="font-mono text-xs text-accent uppercase tracking-widest mb-4">프론트엔드</p>
+            <div class="flex flex-wrap gap-3">
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">React</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">Next.js</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">Vue.js</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">Tailwind CSS</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">styled-components</span>
+            </div>
+          </div>
+
+          <!-- Backend & Tools -->
+          <div>
+            <p class="font-mono text-xs text-accent uppercase tracking-widest mb-4">백엔드 & 도구</p>
+            <div class="flex flex-wrap gap-3">
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">Node.js</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">Express</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">MongoDB</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">PostgreSQL</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">Git</span>
+              <span class="font-mono text-xs border border-border text-body px-3 py-1.5 hover:border-accent hover:text-accent transition-colors">Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative py-24 px-6 bg-panel/50" aria-labelledby="projects-title">
+      <div class="max-w-6xl mx-auto">
+        <!-- Section Label -->
+        <div class="flex items-center gap-3 mb-12" data-reveal>
+          <span class="w-8 h-px bg-accent"></span>
+          <span class="font-mono text-accent text-xs tracking-widest uppercase">03 — 프로젝트</span>
+        </div>
+
+        <h2 id="projects-title" class="text-4xl font-bold text-heading mb-12" data-reveal data-reveal-delay="1">
+          최근 작업
+        </h2>
+
+        <!-- Project Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <article
+            class="bg-surface border border-border p-6 rounded-sm flex flex-col gap-4 hover:border-accent transition-colors"
+            data-reveal
+            data-reveal-delay="1"
+          >
+            <div>
+              <span class="font-mono text-accent text-xs">01</span>
+              <h3 class="text-heading font-bold text-lg mt-2">포트폴리오 웹사이트</h3>
+            </div>
+            <p class="text-muted text-sm leading-relaxed flex-1">
+              반응형 디자인과 부드러운 애니메이션이 특징인 개인 포트폴리오 사이트입니다. Tailwind CSS를 활용한 모던한 UI/UX를 구현했습니다.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs text-muted border border-border px-2 py-0.5 rounded-sm">HTML</span>
+              <span class="font-mono text-xs text-muted border border-border px-2 py-0.5 rounded-sm">CSS</span>
+              <span class="font-mono text-xs text-muted border border-border px-2 py-0.5 rounded-sm">JavaScript</span>
+            </div>
+            <div class="flex gap-4 pt-4 border-t border-border">
+              <a
+                href="#"
+                class="text-accent hover:text-accent-dim text-sm font-medium transition-colors"
+                aria-label="포트폴리오 웹사이트 라이브 보기"
+              >
+                라이브
+              </a>
+              <a
+                href="#"
+                class="text-accent hover:text-accent-dim text-sm font-medium transition-colors"
+                aria-label="포트폴리오 웹사이트 GitHub 보기"
+              >
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article
+            class="bg-surface border border-border p-6 rounded-sm flex flex-col gap-4 hover:border-accent transition-colors"
+            data-reveal
+            data-reveal-delay="2"
+          >
+            <div>
+              <span class="font-mono text-accent text-xs">02</span>
+              <h3 class="text-heading font-bold text-lg mt-2">할일 관리 앱</h3>
+            </div>
+            <p class="text-muted text-sm leading-relaxed flex-1">
+              React와 Context API를 사용한 할일 관리 애플리케이션입니다. 로컬 스토리지를 활용해 데이터를 저장하고 직관적인 UI로 사용성을 높였습니다.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs text-muted border border-border px-2 py-0.5 rounded-sm">React</span>
+              <span class="font-mono text-xs text-muted border border-border px-2 py-0.5 rounded-sm">Context API</span>
+              <span class="font-mono text-xs text-muted border border-border px-2 py-0.5 rounded-sm">Tailwind</span>
+            </div>
+            <div class="flex gap-4 pt-4 border-t border-border">
+              <a
+                href="#"
+                class="text-accent hover:text-accent-dim text-sm font-medium transition-colors"
+                aria-label="할일 관리 앱 라이브 보기"
+              >
+                라이브
+              </a>
+              <a
+                href="#"
+                class="text-accent hover:text-accent-dim text-sm font-medium transition-colors"
+                aria-label="할일 관리 앱 GitHub 보기"
+              >
+                GitHub
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article
+            class="bg-surface border border-border p-6 rounded-sm flex flex-col gap-4 hover:border-accent transition-colors"
+            data-reveal
+            data-reveal-delay="3"
+          >
+            <div>
+              <span class="font-mono text-accent text-xs">03</span>
+              <h3 class="text-heading font-bold text-lg mt-2">날씨 정보 앱</h3>
+            </div>
+            <p class="text-muted text-sm leading-relaxed flex-1">
+              공개 API를 활용한 실시간 날씨 조회 앱입니다. 위치 기반 서비스와 깔끔한 데이터 시각화로 사용자가 쉽게 날씨 정보를 확인할 수 있습니다.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono text-xs text-muted border border-border px-2 py-0.5 rounded-sm">JavaScript</span>
+              <span class="font-mono text-xs text-muted border border-border px-2 py-0.5 rounded-sm">API</span>
+              <span class="font-mono text-xs text-muted border border-border px-2 py-0.5 rounded-sm">CSS</span>
+            </div>
+            <div class="flex gap-4 pt-4 border-t border-border">
+              <a
+                href="#"
+                class="text-accent hover:text-accent-dim text-sm font-medium transition-colors"
+                aria-label="날씨 정보 앱 라이브 보기"
+              >
+                라이브
+              </a>
+              <a
+                href="#"
+                class="text-accent hover:text-accent-dim text-sm font-medium transition-colors"
+                aria-label="날씨 정보 앱 GitHub 보기"
+              >
+                GitHub
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-32 px-6" aria-labelledby="contact-title">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Section Label -->
+        <div class="flex items-center justify-center gap-3 mb-12" data-reveal>
+          <span class="w-8 h-px bg-accent"></span>
+          <span class="font-mono text-accent text-xs tracking-widest uppercase">04 — 연락처</span>
+          <span class="w-8 h-px bg-accent"></span>
+        </div>
+
+        <!-- Main Heading -->
+        <h2 id="contact-title" class="text-5xl md:text-7xl font-black text-heading mb-6 leading-tight" data-reveal data-reveal-delay="1">
+          함께 일해봅시다.
+        </h2>
+
+        <!-- Subheading -->
+        <p class="text-lg text-muted mb-12" data-reveal data-reveal-delay="2">
+          신규 프로젝트, 협업 제안, 또는 단순한 안녕 인사도 좋습니다.
+        </p>
+
+        <!-- Contact Links -->
+        <div class="flex flex-col sm:flex-row gap-8 justify-center" data-reveal data-reveal-delay="3">
+          <!-- Email Card -->
+          <a
+            href="mailto:lwh6293@gmail.com"
+            class="border border-border hover:border-accent text-body hover:text-accent px-8 py-5 rounded-sm transition-colors flex items-center gap-3 justify-center"
+            aria-label="lwh6293@gmail.com 로 이메일 보내기"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            <span class="font-medium">lwh6293@gmail.com</span>
+          </a>
+
+          <!-- GitHub Card -->
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="border border-border hover:border-accent text-body hover:text-accent px-8 py-5 rounded-sm transition-colors flex items-center gap-3 justify-center"
+            aria-label="GitHub 프로필 방문하기"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+            </svg>
+            <span class="font-medium">GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-border px-6 py-8 text-center">
+    <p class="text-muted text-xs">
+      © 2026 [본인 이름]. HTML, Tailwind CSS 그리고 Vanilla JavaScript로 만들었습니다.
+    </p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // ============================================================================
+    // Mobile Menu Toggle
+    // ============================================================================
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ============================================================================
+    // Scroll Reveal (Intersection Observer)
+    // ============================================================================
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+    // ============================================================================
+    // Active Navigation Link (on scroll)
+    // ============================================================================
+    const sections = document.querySelectorAll('main section[id]');
+    const desktopNavLinks = document.querySelectorAll('nav:not(#mobile-menu) a[href^="#"]');
+    const mobileNavLinks = document.querySelectorAll('#mobile-menu a[href^="#"]');
+    const allNavLinks = Array.from(desktopNavLinks).concat(Array.from(mobileNavLinks));
+
+    const activeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Remove active class from all links
+            allNavLinks.forEach(link => link.classList.remove('nav-active'));
+
+            // Add active class to the matching link
+            const activeLink = document.querySelector(
+              `nav a[href="#${entry.target.id}"], #mobile-menu a[href="#${entry.target.id}"]`
+            );
+            if (activeLink) {
+              activeLink.classList.add('nav-active');
+            }
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -40% 0px' }
+    );
+
+    sections.forEach(section => activeObserver.observe(section));
+
+    // ============================================================================
+    // Smooth Scroll (CSS handles this, but JS enhances keyboard nav)
+    // ============================================================================
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.getAttribute('href');
+        if (targetId !== '#' && document.querySelector(targetId)) {
+          e.preventDefault();
+          const target = document.querySelector(targetId);
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
